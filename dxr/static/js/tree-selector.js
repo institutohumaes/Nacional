@@ -1,7 +1,11 @@
 $(function() {
     var contentContainer = $('#content');
-    var options = $('.ts-options');
+    var options = $('.selector-options');
 
+    /**
+     * Mark the selected element as checked.
+     * @param {Object} selected - The item to mark as checked.
+     */
     function setSelectedItem(selected) {
         var items = options.find('a');
 
@@ -14,11 +18,14 @@ $(function() {
         selected.attr('aria-checked', 'true');
     }
 
+    /**
+     * Hide the current selector's options.
+     */
     function hideOptions() {
         // Because the tree selector can be injected by a JS
         // template, we need to use the selector directly here,
         // as the element will not exist on DOM ready.
-        $('.ts-options').parents('.select-options').hide();
+        $('.selector-options').parents('.select-options').hide();
     }
 
     // Show/Hide the options
@@ -40,7 +47,7 @@ $(function() {
         optionsContainer.attr('aria-expanded', expanded === 'false' ? 'true' : 'false');
         // Move focus to options container if expanded
         if (expanded === 'false') {
-            $('.ts-options', optionsContainer)[0].focus();
+            $('.selector-options', optionsContainer)[0].focus();
         }
     });
 
